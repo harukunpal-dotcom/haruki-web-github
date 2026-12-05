@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1769d2">
 <meta name="description" content="ものづくりとプログラミングを紹介するHarukun Websiteです。">
-<script src="https://www.google.com/recaptcha/enterprise.js?render=6Ld0YEAuAAAAAO5XrLMjdWYBbH1oIra4iM9Aw2uy" async defer></script>
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
 <title>Harukun Website</title>
 <style>
 :root{color-scheme:light;--blue:#1769d2;--deep:#104a9b;--pale:#edf5ff;--ink:#18304f}
@@ -74,6 +74,7 @@ footer{text-align:center;color:#71849a;padding:28px 16px;border-top:1px solid #e
 <form id="contactForm">
 <label for="contactName">お名前（ニックネームでもOK）</label><input id="contactName" name="name" maxlength="60" required>
 <label for="contactMessage">メッセージ</label><textarea id="contactMessage" name="message" maxlength="2000" required></textarea>
+<div class="g-recaptcha" data-sitekey="6Ld0YEAuAAAAAO5XrLMjdWYBbH1oIra4iM9Aw2uy" style="margin:16px 0"></div>
 <button class="button blue" type="submit">内容をコピー</button>
 </form><p class="note">※このフォームはサーバーに送信せず、入力内容をコピーするだけです。reCAPTCHAのサイトキーは読み込んでいますが、スコアを確認するサーバー側の設定はまだありません。現時点ではスパム送信をブロックする機能は有効ではありません。</p><div class="status" id="formStatus" role="status"></div>
 </div></section>
@@ -96,9 +97,11 @@ document.getElementById("contactForm").addEventListener("submit",async function(
  event.preventDefault();
  const name=document.getElementById("contactName").value.trim();
  const message=document.getElementById("contactMessage").value.trim();
- const text="Harukun Website お問い合わせ\nお名前: "+name+"\nメッセージ:\n"+message;
+ const captchaResponse = window.grecaptcha ? grecaptcha.getResponse() : "";
  const status=document.getElementById("formStatus");
- try{await navigator.clipboard.writeText(text);status.textContent="お問い合わせ内容をコピーしたよ！";}
+ if(!captchaResponse){status.textContent="「私はロボットではありません」にチェックしてね。";return;}
+ const text="Harukun Website お問い合わせ\nお名前: "+name+"\nメッセージ:\n"+message;
+ try{await navigator.clipboard.writeText(text);status.textContent="お問い合わせ内容をコピーしたよ！";grecaptcha.reset();}
  catch(error){status.textContent="コピーできませんでした。ブラウザの権限を確認してね。";}
 });
 </script>
