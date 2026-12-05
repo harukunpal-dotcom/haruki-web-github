@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1769d2">
 <meta name="description" content="ものづくりとプログラミングを紹介するHarukun Websiteです。">
+<script src="https://www.google.com/recaptcha/enterprise.js?render=6Ld0YEAuAAAAAO5XrLMjdWYBbH1oIra4iM9Aw2uy" async defer></script>
 <title>Harukun Website</title>
 <style>
 :root{color-scheme:light;--blue:#1769d2;--deep:#104a9b;--pale:#edf5ff;--ink:#18304f}
@@ -74,7 +75,7 @@ footer{text-align:center;color:#71849a;padding:28px 16px;border-top:1px solid #e
 <label for="contactName">お名前（ニックネームでもOK）</label><input id="contactName" name="name" maxlength="60" required>
 <label for="contactMessage">メッセージ</label><textarea id="contactMessage" name="message" maxlength="2000" required></textarea>
 <button class="button blue" type="submit">内容をコピー</button>
-</form><p class="note">※このフォームはサーバーに送信しません。入力内容を外部へ送らず、コピーするだけです。</p><div class="status" id="formStatus" role="status"></div>
+</form><p class="note">※このフォームはサーバーに送信せず、入力内容をコピーするだけです。reCAPTCHAのサイトキーは読み込んでいますが、スコアを確認するサーバー側の設定はまだありません。現時点ではスパム送信をブロックする機能は有効ではありません。</p><div class="status" id="formStatus" role="status"></div>
 </div></section>
 </main>
 <footer>© <span id="year"></span> Harukun Website</footer>
