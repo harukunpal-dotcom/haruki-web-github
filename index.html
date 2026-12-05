@@ -1,98 +1,105 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1769d2">
-  <title>Harukun Website</title>
-  <style>
-    :root { color-scheme: light; --blue:#1769d2; --deep:#104a9b; --pale:#edf5ff; --ink:#18304f; }
-    * { box-sizing: border-box; }
-    body { margin:0; font-family: system-ui, -apple-system, "Noto Sans JP", sans-serif; color:var(--ink); background:#f7faff; }
-    header { background:#fff; border-bottom:1px solid #dce9f8; position:sticky; top:0; z-index:5; }
-    .nav { max-width:1050px; margin:auto; padding:16px 22px; display:flex; align-items:center; justify-content:space-between; gap:18px; }
-    .brand { color:var(--blue); font-weight:800; font-size:1.25rem; text-decoration:none; }
-    nav { display:flex; gap:18px; flex-wrap:wrap; }
-    nav a { color:#35516f; text-decoration:none; font-weight:600; font-size:.95rem; }
-    nav a:hover { color:var(--blue); }
-    main { max-width:1050px; margin:auto; padding:48px 22px 70px; }
-    .hero { padding:65px 32px; border-radius:26px; color:white; background:linear-gradient(130deg,#1769d2,#43a5f5); box-shadow:0 16px 38px #1769d226; }
-    .eyebrow { font-weight:700; letter-spacing:.08em; opacity:.9; }
-    h1 { font-size:clamp(2.2rem,6vw,4rem); line-height:1.15; margin:14px 0; }
-    .hero p { font-size:1.1rem; line-height:1.8; max-width:650px; }
-    .button { display:inline-block; margin-top:14px; background:white; color:var(--deep); padding:12px 20px; border-radius:999px; text-decoration:none; font-weight:800; }
-    section { margin-top:48px; }
-    h2 { font-size:1.65rem; margin:0 0 18px; }
-    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
-    .card { background:white; border:1px solid #e0ebf8; border-radius:18px; padding:22px; box-shadow:0 7px 20px #18304f08; }
-    .card h3 { margin:0 0 8px; color:var(--blue); }
-    .card p { line-height:1.7; margin:0; color:#526982; }
-    .clock { display:inline-block; background:var(--pale); color:var(--deep); border-radius:16px; padding:18px 24px; font-size:2rem; font-weight:800; font-variant-numeric:tabular-nums; }
-    footer { text-align:center; color:#71849a; padding:28px 16px; border-top:1px solid #e0ebf8; background:white; }
-    @media (max-width:600px) { .nav { align-items:flex-start; flex-direction:column; } nav { gap:12px; } .hero { padding:42px 22px; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1769d2">
+<meta name="description" content="ものづくりとプログラミングを紹介するHarukun Websiteです。">
+<title>Harukun Website</title>
+<style>
+:root{color-scheme:light;--blue:#1769d2;--deep:#104a9b;--pale:#edf5ff;--ink:#18304f}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;color:var(--ink);background:#f7faff}
+header{background:#fff;border-bottom:1px solid #dce9f8;position:sticky;top:0;z-index:5}
+.nav{max-width:1100px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{color:var(--blue);font-weight:850;font-size:1.25rem;text-decoration:none}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:#35516f;text-decoration:none;font-weight:650;font-size:.9rem}
+nav a:hover{color:var(--blue)}
+main{max-width:1100px;margin:auto;padding:38px 22px 70px}
+.hero{padding:62px 32px;border-radius:26px;color:white;background:linear-gradient(130deg,#1769d2,#43a5f5);box-shadow:0 16px 38px #1769d226}
+.eyebrow{font-weight:750;letter-spacing:.08em;opacity:.9}
+h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.15;margin:14px 0}
+.hero p{font-size:1.1rem;line-height:1.8;max-width:680px}
+.button{display:inline-block;margin:12px 8px 0 0;background:white;color:var(--deep);padding:12px 20px;border:0;border-radius:999px;text-decoration:none;font-weight:800;cursor:pointer}
+.button.blue{background:var(--blue);color:white}
+section{margin-top:46px;scroll-margin-top:90px}
+h2{font-size:1.65rem;margin:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:white;border:1px solid #e0ebf8;border-radius:18px;padding:22px;box-shadow:0 7px 20px #18304f08}
+.card h3{margin:0 0 8px;color:var(--blue)}
+.card p{line-height:1.7;margin:0;color:#526982}
+.clock{display:inline-block;background:var(--pale);color:var(--deep);border-radius:16px;padding:18px 24px;font-size:2rem;font-weight:850;font-variant-numeric:tabular-nums}
+.gallery-art{height:145px;border-radius:13px;display:grid;place-items:center;font-size:4rem;background:linear-gradient(135deg,#dcecff,#f5faff);margin-bottom:14px}
+.counter{font-size:2.1rem;color:var(--blue);font-weight:850}
+small,.note{color:#71849a;line-height:1.7}
+label{display:block;font-weight:700;margin:13px 0 6px}
+input,textarea{width:100%;padding:12px;border:1px solid #cbdcf0;border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:120px;resize:vertical}
+.form-card{max-width:650px}
+.status{margin-top:12px;color:var(--deep);font-weight:700}
+footer{text-align:center;color:#71849a;padding:28px 16px;border-top:1px solid #e0ebf8;background:white}
+@media(max-width:680px){.nav{align-items:flex-start;flex-direction:column}nav{gap:10px}.hero{padding:42px 22px}main{padding-top:24px}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="nav">
-      <a class="brand" href="#">Harukun Website</a>
-      <nav aria-label="メインメニュー">
-        <a href="#home">ホーム</a>
-        <a href="#about">このサイトについて</a>
-        <a href="#projects">プロジェクト</a>
-        <a href="#clock">時計</a>
-      </nav>
-    </div>
-  </header>
-  <main>
-    <section class="hero" id="home">
-      <div class="eyebrow">WELCOME!</div>
-      <h1>Harukun Website</h1>
-      <p>こんにちは！Harukun Websiteへようこそ。ものづくりやプログラミングの楽しさを紹介するサイトです。</p>
-      <a class="button" href="#projects">プロジェクトを見る →</a>
-    </section>
-
-    <section id="about">
-      <h2>このサイトについて</h2>
-      <div class="card">
-        <p>このWebサイトは、HTML・CSS・JavaScriptで作ったホームページです。スマートフォンやパソコンでも見やすいように作っています。</p>
-      </div>
-    </section>
-
-    <section id="projects">
-      <h2>プロジェクト</h2>
-      <div class="cards">
-        <article class="card">
-          <h3>🚆 Harukun Railway</h3>
-          <p>鉄道や駅をテーマにした制作プロジェクト。</p>
-        </article>
-        <article class="card">
-          <h3>🧱 Minecraft MOD</h3>
-          <p>Minecraftをもっと楽しくするMOD制作。</p>
-        </article>
-        <article class="card">
-          <h3>💻 プログラミング</h3>
-          <p>HTML・CSS・JavaScript・Pythonなどの学習と作品。</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="clock">
-      <h2>リアルタイム時計</h2>
-      <div class="clock" id="clockDisplay" aria-live="off">00:00:00</div>
-    </section>
-  </main>
-  <footer>© <span id="year"></span> Harukun Website</footer>
-  <script>
-    function updateClock() {
-      const now = new Date();
-      document.getElementById("clockDisplay").textContent =
-        [now.getHours(), now.getMinutes(), now.getSeconds()]
-          .map(value => String(value).padStart(2, "0")).join(":");
-    }
-    updateClock();
-    setInterval(updateClock, 1000);
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+<header><div class="nav">
+<a class="brand" href="#home">Harukun Website</a>
+<nav aria-label="メインメニュー">
+<a href="#home">ホーム</a><a href="#about">サイト紹介</a><a href="#projects">プロジェクト</a><a href="#gallery">ギャラリー</a><a href="#downloads">ダウンロード</a><a href="#clock">時計</a><a href="#contact">お問い合わせ</a>
+</nav>
+</div></header>
+<main>
+<section class="hero" id="home">
+<div class="eyebrow">WELCOME!</div><h1>Harukun Website</h1>
+<p>こんにちは！Harukun Websiteへようこそ。鉄道・Minecraft・プログラミングなど、ものづくりの作品を紹介するサイトです。</p>
+<a class="button" href="#projects">プロジェクトを見る →</a><a class="button" href="#downloads">MODダウンロード →</a>
+</section>
+<section id="about"><h2>このサイトについて</h2><div class="card"><p>このWebサイトはHTML・CSS・JavaScriptで作っています。スマートフォンやパソコンでも見やすい、青と白を基調にしたサイトです。</p></div></section>
+<section id="projects"><h2>プロジェクト</h2><div class="cards">
+<article class="card"><h3>🚆 Harukun Railway</h3><p>鉄道や駅をテーマにした制作プロジェクト。</p></article>
+<article class="card"><h3>🧱 Minecraft MOD</h3><p>Minecraftをもっと楽しくするMOD制作。</p></article>
+<article class="card"><h3>💻 プログラミング</h3><p>HTML・CSS・JavaScript・Pythonなどの学習と作品。</p></article>
+</div></section>
+<section id="gallery"><h2>作品ギャラリー</h2><div class="cards">
+<article class="card"><div class="gallery-art" role="img" aria-label="電車のイラスト">🚆</div><h3>鉄道プロジェクト</h3><p>鉄道づくりの作品コーナー。</p></article>
+<article class="card"><div class="gallery-art" role="img" aria-label="駅のイラスト">🚉</div><h3>駅・ホーム</h3><p>駅やホームの制作アイデア。</p></article>
+<article class="card"><div class="gallery-art" role="img" aria-label="パソコンのイラスト">💻</div><h3>プログラミング</h3><p>コードで作った作品を紹介。</p></article>
+</div><p class="note">ここには、あとから自分の作品画像を追加できるよ。</p></section>
+<section id="downloads"><h2>MODダウンロード</h2><div class="card"><h3>📦 HarukunのMOD</h3><p>公開済みのMODファイルはGitHubのReleasesページに追加してね。今はダウンロード一覧の準備中です。</p><a class="button blue" href="https://github.com/harukunpal-dotcom/haruki-web-github/releases" target="_blank" rel="noopener noreferrer">GitHub Releasesを見る ↗</a></div></section>
+<section id="counter"><h2>アクセスカウンター</h2><div class="card"><div class="counter" id="visitCount">0</div><p>このブラウザでの訪問回数</p><small>※この数字はこの端末・ブラウザ内だけで保存されます。サイト全体の訪問者数ではありません。</small></div></section>
+<section id="clock"><h2>リアルタイム時計</h2><div class="clock" id="clockDisplay" aria-live="off">00:00:00</div><p class="note">お使いの端末の時刻を表示しています。</p></section>
+<section id="contact"><h2>お問い合わせ</h2><div class="card form-card"><p>メッセージを入力して「内容をコピー」を押すと、送信内容をコピーできます。</p>
+<form id="contactForm">
+<label for="contactName">お名前（ニックネームでもOK）</label><input id="contactName" name="name" maxlength="60" required>
+<label for="contactMessage">メッセージ</label><textarea id="contactMessage" name="message" maxlength="2000" required></textarea>
+<button class="button blue" type="submit">内容をコピー</button>
+</form><p class="note">※このフォームはサーバーに送信しません。入力内容を外部へ送らず、コピーするだけです。</p><div class="status" id="formStatus" role="status"></div>
+</div></section>
+</main>
+<footer>© <span id="year"></span> Harukun Website</footer>
+<script>
+function updateClock(){
+ const now=new Date();
+ document.getElementById("clockDisplay").textContent=[now.getHours(),now.getMinutes(),now.getSeconds()].map(v=>String(v).padStart(2,"0")).join(":");
+}
+updateClock();setInterval(updateClock,1000);
+document.getElementById("year").textContent=new Date().getFullYear();
+try{
+ const key="harukunWebsiteVisits";
+ const count=Number(localStorage.getItem(key)||0)+1;
+ localStorage.setItem(key,String(count));
+ document.getElementById("visitCount").textContent=count.toLocaleString("ja-JP");
+}catch(error){document.getElementById("visitCount").textContent="—";}
+document.getElementById("contactForm").addEventListener("submit",async function(event){
+ event.preventDefault();
+ const name=document.getElementById("contactName").value.trim();
+ const message=document.getElementById("contactMessage").value.trim();
+ const text="Harukun Website お問い合わせ\nお名前: "+name+"\nメッセージ:\n"+message;
+ const status=document.getElementById("formStatus");
+ try{await navigator.clipboard.writeText(text);status.textContent="お問い合わせ内容をコピーしたよ！";}
+ catch(error){status.textContent="コピーできませんでした。ブラウザの権限を確認してね。";}
+});
+</script>
 </body>
 </html>
